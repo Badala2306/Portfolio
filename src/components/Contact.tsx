@@ -2,7 +2,16 @@
 
 import { useState, type FormEvent } from "react";
 import { motion } from "framer-motion";
-import { Mail, Github, Linkedin, Send, CheckCircle2, AlertCircle } from "lucide-react";
+import {
+  Mail,
+  Github,
+  Linkedin,
+  Send,
+  CheckCircle2,
+  AlertCircle,
+  Copy,
+  Check
+} from "lucide-react";
 import { profile } from "@/data/profile";
 
 type Status = "idle" | "sending" | "sent" | "error";
@@ -10,6 +19,17 @@ type Status = "idle" | "sending" | "sent" | "error";
 export default function Contact() {
   const [form, setForm] = useState({ name: "", email: "", message: "" });
   const [status, setStatus] = useState<Status>("idle");
+  const [copied, setCopied] = useState(false);
+
+  async function copyEmail() {
+    try {
+      await navigator.clipboard.writeText(profile.email);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // Clipboard API unavailable in restricted contexts
+    }
+  }
 
   // Submissions are delivered straight to profile.email via Web3Forms —
   // a free form-relay service that needs no backend code and no login,
@@ -58,12 +78,12 @@ export default function Contact() {
     <section id="contact" className="border-t border-border bg-surface px-6 py-24">
       <div className="mx-auto max-w-5xl">
         <p className="section-eyebrow">08 — Contact</p>
-        <h2 className="mt-3 font-display text-3xl font-semibold sm:text-4xl">
-         Let&apos;s talk data
+        <h2 className="mt-4 font-display text-3xl font-bold tracking-tight sm:text-4xl">
+          Let&apos;s talk <span className="text-gradient">data &amp; AI</span>
         </h2>
         <p className="mt-3 max-w-xl text-sm text-muted">
-          Open to Data Analytics, Business Analysis, and BI internships. Messages sent below
-          go straight to my inbox — or reach me directly through the links.
+          Open to Data Analytics, Business Intelligence, and AI/ML opportunities. Messages
+          sent below go straight to my inbox — or reach me directly through the links.
         </p>
 
         <div className="mt-12 grid gap-10 md:grid-cols-[1fr_0.8fr]">
@@ -119,7 +139,7 @@ export default function Contact() {
             <button
               type="submit"
               disabled={status === "sending"}
-              className="flex w-full items-center justify-center gap-2 rounded-lg bg-cyan px-5 py-3 font-mono text-sm font-medium text-base transition hover:bg-cyan/90 disabled:opacity-60"
+              className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#7127BA] px-5 py-3 font-mono text-sm font-semibold text-white transition hover:bg-[#8232d4] disabled:opacity-60"
             >
               <Send size={16} />
               {status === "sending" ? "Sending..." : "Send message"}
@@ -151,9 +171,23 @@ export default function Contact() {
             transition={{ delay: 0.15 }}
             className="glass flex flex-col justify-center gap-5 rounded-2xl p-6"
           >
-            <a href={`mailto:${profile.email}`} className="flex items-center gap-3 text-sm transition hover:text-cyan">
-              <Mail size={18} /> {profile.email}
-            </a>
+            <div className="flex items-center justify-between gap-3">
+              <a
+                href={`mailto:${profile.email}`}
+                className="flex items-center gap-3 text-sm transition hover:text-cyan"
+              >
+                <Mail size={18} /> {profile.email}
+              </a>
+              <button
+                type="button"
+                onClick={copyEmail}
+                aria-label="Copy email address"
+                className="flex items-center gap-1.5 rounded-lg border border-border bg-surface-2 px-2.5 py-1.5 font-mono text-xs text-muted transition hover:border-cyan/40 hover:text-cyan"
+              >
+                {copied ? <Check size={13} className="text-cyan" /> : <Copy size={13} />}
+                {copied ? "Copied" : "Copy"}
+              </button>
+            </div>
             <a
               href={profile.github}
               target="_blank"

@@ -1,18 +1,18 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { Space_Grotesk, Inter, JetBrains_Mono } from "next/font/google";
+import { Plus_Jakarta_Sans, Poppins, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 
-const spaceGrotesk = Space_Grotesk({
+const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
   weight: ["500", "600", "700"],
-  variable: "--font-space-grotesk"
+  variable: "--font-plus-jakarta"
 });
 
-const inter = Inter({
+const poppins = Poppins({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-inter"
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-poppins"
 });
 
 const jetbrainsMono = JetBrains_Mono({
@@ -22,22 +22,23 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Manan Badala — Data Analyst | SQL, Excel, Power BI, Python",
+  title: "Manan Badala — Data Analytics & AI Portfolio | Python, SQL, Power BI",
   description:
-    "Portfolio of Manan Badala, an Electronics & Computer Engineering student specializing in Data Analytics — SQL, Excel, Power BI, and Python. Explore projects in dashboarding, business analysis, and database design.",
+    "Portfolio of Manan Badala, an Electronics & Computer Engineering student building Applied AI systems (OpsMind, Text-to-SQL, RiskLens) and Data Analytics solutions.",
   keywords: [
     "Manan Badala",
-    "Data Analyst",
+    "Data Analytics & AI",
+    "AI Projects",
     "SQL",
     "Power BI",
-    "Excel Dashboard",
-    "Data Analytics Portfolio",
-    "Business Intelligence"
+    "LangGraph",
+    "Python",
+    "Portfolio"
   ],
   openGraph: {
-    title: "Manan Badala — Data Analyst Portfolio",
+    title: "Manan Badala — Analytics & AI Portfolio",
     description:
-      "SQL • Excel • Power BI • Python — Data analytics projects and case studies.",
+      "Python • SQL • Multi-Agent AI • Power BI — AI systems, analytics dashboards, and academic qualifications.",
     type: "website"
   }
 };
@@ -50,7 +51,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable} font-body bg-base text-ink antialiased`}
+        className={`${plusJakarta.variable} ${poppins.variable} ${jetbrainsMono.variable} font-body bg-base text-ink antialiased`}
       >
         {children}
       </body>

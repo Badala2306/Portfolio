@@ -5,29 +5,30 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        base: "#0A0E14",
-        surface: "#0F1521",
-        "surface-2": "#141B2B",
-        border: "#212B3D",
-        muted: "#8B95A7",
-        ink: "#E7EBF3",
+        base: "#11071F",
+        surface: "#1A0B2E",
+        "surface-2": "#251043",
+        border: "#3B1D63",
+        muted: "#C4B5DC",
+        ink: "#FFFFFF",
+        lavender: "#CCD6F6",
         cyan: {
-          DEFAULT: "#22D3EE",
-          dim: "#0E7490"
+          DEFAULT: "#A362FF",
+          dim: "#7127BA"
         },
         amber: {
-          DEFAULT: "#F5A524",
-          dim: "#92620F"
+          DEFAULT: "#C084FC",
+          dim: "#693B93"
         }
       },
       fontFamily: {
-        display: ["var(--font-space-grotesk)", "sans-serif"],
-        body: ["var(--font-inter)", "sans-serif"],
+        display: ["var(--font-plus-jakarta)", "var(--font-poppins)", "sans-serif"],
+        body: ["var(--font-poppins)", "var(--font-plus-jakarta)", "sans-serif"],
         mono: ["var(--font-jetbrains)", "monospace"]
       },
       backgroundImage: {
         grid:
-          "linear-gradient(rgba(34,211,238,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(34,211,238,0.06) 1px, transparent 1px)"
+          "linear-gradient(rgba(163,98,255,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(163,98,255,0.05) 1px, transparent 1px)"
       },
       animation: {
         "fade-up": "fadeUp 0.7s ease forwards",

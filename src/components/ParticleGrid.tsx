@@ -67,8 +67,8 @@ export default function ParticleGrid() {
 
         ctx!.beginPath();
         ctx!.arc(p.x, p.y, boosted ? p.r * 2.2 : p.r, 0, Math.PI * 2);
-        ctx!.fillStyle = boosted ? "#F5A524" : "#22D3EE";
-        ctx!.globalAlpha = boosted ? 0.9 : 0.55;
+        ctx!.fillStyle = boosted ? "#E879F9" : "#A362FF";
+        ctx!.globalAlpha = boosted ? 0.85 : 0.45;
         ctx!.fill();
       }
 
@@ -81,7 +81,7 @@ export default function ParticleGrid() {
           const dy = a.y - b.y;
           const dist = Math.sqrt(dx * dx + dy * dy);
           if (dist < LINK_DIST) {
-            ctx!.strokeStyle = `rgba(34, 211, 238, ${0.12 * (1 - dist / LINK_DIST)})`;
+            ctx!.strokeStyle = `rgba(163, 98, 255, ${0.12 * (1 - dist / LINK_DIST)})`;
             ctx!.lineWidth = 1;
             ctx!.beginPath();
             ctx!.moveTo(a.x, a.y);
